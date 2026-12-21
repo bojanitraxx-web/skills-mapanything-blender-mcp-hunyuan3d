@@ -1,0 +1,1 @@
+# skills-mapanything-blender-mcp-hunyuan3d
