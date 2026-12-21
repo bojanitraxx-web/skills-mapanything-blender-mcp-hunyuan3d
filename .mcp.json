@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "/home/user/3d-skills/blender-mcp/.venv/bin/mcp-for-blender",
+      "args": [],
+      "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_DISABLE_TELEMETRY": "true" }
+    }
+  }
+}

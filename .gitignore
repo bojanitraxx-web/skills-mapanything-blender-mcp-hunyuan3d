@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Generated 3D outputs (re-create them with the tools)
+*.ply
+*.glb
+*.fbx
+*.npz
