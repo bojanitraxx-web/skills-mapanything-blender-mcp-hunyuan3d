@@ -41,7 +41,7 @@ export async function exportFilm(p: Project, d: Director, fine: boolean, onProgr
     for (let i = 0; i < n; i++) {
       if (signal.aborted) throw new Cancelled();
       await d.frame(p, i / p.fps, width, height, opt, i, { exact: true }); await d.renderer.finish(); await video.add(i / p.fps, 1 / p.fps); await breathe();
-      const spent = (performance.now() - t0) / 1000; onProgress({ done: i + 1, total: n, left: i >= 4 ? (spent / (i + 1)) * (n - i - 1) : undefined });
+      const spent = (performance.now() - t0) / 1000; onProgress({ done: i + 1, total: n, left: i >= 4 || spent > 8 ? (spent / (i + 1)) * (n - i - 1) : undefined });
     }
     video.close(); await sounding; await out.finalize();
     return { blob: new Blob([target.buffer!], { type: 'video/mp4' }), width, height, duration: n / p.fps, codec: NAMES[codec] ?? codec, sound };

@@ -11,14 +11,14 @@ export const plan = (r: Request): Space[] => r.start && r.end ? [ENDS] : r.durat
 
 /** Turns the servers' messages into something one can act on. */
 export function explain(raw: string, token: boolean): { text: string; quota: boolean } {
-  if (/quota/i.test(raw)) { const m = /(?:try again|retry) in ([\d:]+)/i.exec(raw)?.[1]; return { quota: true, text: `Le quota gratuit de Hugging Face est épuisé pour le moment${m ? ` (encore ${m})` : ''}. ${token ? 'Réessayez plus tard, ou utilisez Linx Studio, qui est illimité.' : 'Ajoutez un jeton Hugging Face gratuit dans les réglages pour en avoir plus, ou utilisez Linx Studio, qui est illimité.'}` }; }
+  if (/quota/i.test(raw)) { const m = /(?:try again|retry) in ([\d:]+)/i.exec(raw)?.[1]; return { quota: true, text: `Le quota gratuit de Hugging Face est épuisé pour aujourd’hui${m ? ` (encore ${m})` : ''}. ${token ? 'Réessayez plus tard, ou utilisez Linx Studio, qui est illimité.' : 'Ajoutez un jeton Hugging Face gratuit dans les réglages pour en avoir plus, ou utilisez Linx Studio, qui est illimité.'}` }; }
   if (/no gpu|queue is full|too busy|overloaded/i.test(raw)) return { quota: false, text: 'Les serveurs gratuits sont saturés. Réessayez dans quelques minutes.' };
   if (/could not resolve|space metadata|not found|paused|sleeping|runtime_error|fetch|network|connection/i.test(raw)) return { quota: false, text: 'Le serveur gratuit ne répond pas. Vérifiez votre connexion ou réessayez plus tard.' };
   return { quota: false, text: `Le serveur a refusé la demande : ${raw.slice(0, 220)}` };
 }
 
 export const ltx: Engine = {
-  id: 'ltx', name: 'IA gratuite', tag: 'LTX-2.3 et 2.5', about: 'Vidéo créée par une IA, avec le son, sur les serveurs gratuits de Hugging Face. Le nombre de clips par jour est limité.', min: 1, max: 10, end: true, sound: true, negativeField: false,
+  id: 'ltx', name: 'IA gratuite', tag: 'LTX-2.3 et 2.5', about: 'Vidéo créée par une IA, avec le son, sur les serveurs gratuits de Hugging Face. Comptez un clip par jour sans compte, quelques-uns avec un jeton gratuit.', min: 1, max: 10, end: true, sound: true, negativeField: false,
   needs: () => null,
   async run(r, env) {
     const { Client, handle_file } = await import('@gradio/client'); let last = '';

@@ -23,7 +23,7 @@ Pour mettre Linx en ligne : `npm run build`, puis déposez le dossier `dist` che
 | Moteur | Ce qu'il fait | Prix | Ce qu'il faut |
 |---|---|---|---|
 | **Linx Studio** | Dessine sept décors en 3D, met les photos en relief, étalonne les vidéos. Calcule réellement chaque image jusqu'en 4K. | Gratuit, sans limite | Rien |
-| **IA gratuite** (LTX-2.3 et 2.5) | Vidéo créée par IA depuis un texte, une photo, ou une image de début et une de fin, avec le son. | Gratuit, quota par jour | Une connexion. Un jeton Hugging Face gratuit augmente le quota. |
+| **IA gratuite** (LTX-2.3 et 2.5) | Vidéo créée par IA depuis un texte, une photo, ou une image de début et une de fin, avec le son. | Gratuit, mais limité : souvent un seul clip par jour sans compte, quelques-uns avec | Une connexion, et de préférence un [jeton Hugging Face](https://huggingface.co/settings/tokens) gratuit |
 | **Votre carte graphique** (Wan 2.2 5B) | Vidéo créée par IA sur votre ordinateur, depuis un texte ou une photo. | Gratuit, sans limite | ComfyUI et une carte graphique d'au moins 8 Go |
 | **Google Gemini Omni** | Le successeur de Veo : voix, sons, 4K. | Payant, facturé par Google | Une clé Gemini |
 
@@ -48,8 +48,9 @@ Les clips d'IA arrivent dans le montage comme les autres plans : look, effets, t
 ## Limites à connaître
 
 - Linx Studio dessine sept décors et six sujets, pas n'importe quelle scène. Pour un visage, un animal ou une action précise, il faut une IA ou votre propre image.
+- L'IA gratuite dépend de Hugging Face, qui offre chaque jour [2 minutes de calcul sans compte et 5 avec un compte gratuit](https://huggingface.co/docs/hub/spaces-zerogpu). Un clip réserve au moins 75 secondes. Pour des clips d'IA sans limite, utilisez votre carte graphique avec ComfyUI.
 - Les clips d'IA gratuits sont créés vers 1 500 pixels de long. L'export 4K les agrandit, il n'invente pas de détail.
-- Un export 4K occupe la carte graphique. Sans carte graphique, comptez plusieurs secondes par image.
+- Un export 4K occupe la carte graphique. Sans carte graphique, un décor détaillé demande environ une minute par image en 4K : choisissez alors 720p.
 - Les films sont gardés dans le navigateur. Téléchargez ceux qui comptent.
 
 ## Vie privée
