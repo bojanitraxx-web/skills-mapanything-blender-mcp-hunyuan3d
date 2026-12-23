@@ -53,7 +53,7 @@ export class MediaPool {
     };
     put(guess(px.data, px.width, px.height)); this.relief.set(id, 'simple');
     // The rough relief shows at once; the AI one replaces it when it is ready.
-    void aiDepth(pixels(bmp, 768), p => this.status({ text: 'Téléchargement du modèle de relief (une seule fois)', progress: p })).then(o => { put(crisp(px.data, resize(normalize(o.depth), o.w, o.h, px.width, px.height), px.width, px.height)); this.relief.set(id, 'ia'); this.onRelief(); }).catch(e => console.info('Relief simple conservé :', e.message)).finally(() => this.status(null));
+    void aiDepth(pixels(bmp, 768), p => this.status(p < 0.999 ? { text: 'Téléchargement du modèle de relief (une seule fois)', progress: p } : { text: 'Calcul du relief de la photo' })).then(o => { put(crisp(px.data, resize(normalize(o.depth), o.w, o.h, px.width, px.height), px.width, px.height)); this.relief.set(id, 'ia'); this.onRelief(); }).catch(e => console.info('Relief simple conservé :', e.message)).finally(() => this.status(null));
     return { img, dep, bg, w: bmp.width, h: bmp.height };
   }
 

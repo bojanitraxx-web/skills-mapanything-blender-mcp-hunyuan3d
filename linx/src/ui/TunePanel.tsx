@@ -4,6 +4,7 @@ import { RATIO } from '../core/formats.ts';
 import { MOVE, MOVES } from '../core/moves.ts';
 import { snapToBeat } from '../core/timeline.ts';
 import type { EasingId, Shot, Use } from '../core/types.ts';
+import { inArtifact } from '../gl/media.ts';
 import { getAsset } from '../store/db.ts';
 import { Choice, Drop, Field, IconButton, Section, Slider, Still, Toggle } from './bits.tsx';
 import { MovePicture } from './MovePicture.tsx';
@@ -85,7 +86,7 @@ function Sound() {
 }
 
 function Voice() {
-  const studio = useStudio(), shot = useShot(), rec = useRef<MediaRecorder>(null), [on, setOn] = useState(false), can = typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
+  const studio = useStudio(), shot = useShot(), rec = useRef<MediaRecorder>(null), [on, setOn] = useState(false), can = !inArtifact && typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
   useEffect(() => () => rec.current?.stop(), []);
   const attach = async (f: File) => { try { const a = await studio.file(f, 'audio'); studio.tune(s => ({ sound: { ...s.sound, voice: a.id } })); } catch (e) { studio.fail(e); } };
   const record = async () => {

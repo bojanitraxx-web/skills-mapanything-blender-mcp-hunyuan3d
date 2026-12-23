@@ -4,6 +4,7 @@ import { bitrateFor, sizeOf } from '../core/formats.ts';
 import { layout } from '../core/timeline.ts';
 import type { Project } from '../core/types.ts';
 import type { Director } from '../gl/director.ts';
+import { inArtifact } from '../gl/media.ts';
 import { breathe, type Options } from '../gl/renderer.ts';
 
 export interface Progress { done: number; total: number; /** Seconds left, once there is enough to tell. */ left?: number }
@@ -27,7 +28,7 @@ export async function exportFilm(p: Project, d: Director, fine: boolean, onProgr
   const video = new CanvasSource(d.canvas, { codec, bitrate: bitrateFor(width, height, p.fps), keyFrameInterval: 2 }); out.addVideoTrack(video, { frameRate: p.fps });
   let sound: Film['sound'] = 'aucun', audio: AudioBufferSource | undefined;
   if (typeof AudioEncoder !== 'undefined') {
-    if (!await canEncodeAudio('aac')) await import('@mediabunny/aac-encoder').then(m => m.registerAacEncoder()).catch(() => {});
+    if (!inArtifact && !await canEncodeAudio('aac')) await import('@mediabunny/aac-encoder').then(m => m.registerAacEncoder()).catch(() => {});
     if (await canEncodeAudio('aac')) sound = 'aac'; else if (await canEncodeAudio('opus')) sound = 'opus';
     if (sound !== 'aucun') { audio = new AudioBufferSource({ codec: sound, bitrate: 192e3 }); out.addAudioTrack(audio); }
   }

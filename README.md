@@ -12,6 +12,14 @@ Claude Code skills for a 3D pipeline, set up and tested on a CPU-only Ubuntu 24.
 
 Each skill's `SKILL.md` in `.claude/skills/` has the exact commands, timings and limits.
 
+## Linx
+
+[`linx/`](linx/README.md) is a separate web app: a free cinematic video and reel studio in French, up to 4K, that runs in the browser. It needs only Node.js, not the 3D setup below.
+
+```bash
+cd linx && npm install && npm run dev
+```
+
 ## Setup
 
 ```bash
