@@ -1,0 +1,1 @@
+{ "name": "Linx", "short_name": "Linx", "lang": "fr", "description": "Studio vidéo cinématique gratuit", "start_url": "./", "display": "standalone", "background_color": "#f4f5f2", "theme_color": "#f4f5f2", "icons": [{ "src": "./oeil.svg", "sizes": "any", "type": "image/svg+xml" }] }
